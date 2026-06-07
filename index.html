@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 🌸</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #4a4a4a;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .heart {
+            font-size: 50px;
+            color: #ff477e;
+            animation: beat 1.2s infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb3c6;
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #ff477e;
+        }
+        button {
+            background: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3);
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff0a54;
+        }
+        .secret-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f3;
+            border-radius: 15px;
+            border: 1px dashed #ff477e;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Hey Beautiful,</h1>
+    <p>I wanted to send you a little something to make you smile today. I even got you a special promo code...</p>
+    
+    <input type="text" id="promoInput" placeholder="Enter promo code here...">
+    <br>
+    <button onclick="checkCode()">Apply Code</button>
+
+    <div id="secretMessage" class="secret-message">
+        <h3>✨ Code LOVE50 Applied! ✨</h3>
+        <p><strong>Your Reward:</strong> 100% off one fancy dinner date, unlimited hugs, and a movie night of your choice with me. 😘</p>
+    </div>
+</div>
+
+<script>
+    function checkCode() {
+        const input = document.getElementById('promoInput').value.trim().toUpperCase();
+        const secret = document.getElementById('secretMessage');
+        
+        if (input === 'LOVE50') {
+            secret.style.display = 'block';
+            secret.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            alert('Hmm, that code didn\'t work. Try "LOVE50"! 😉');
+        }
+    }
+</script>
+
+</body>
+</html>
